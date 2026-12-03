@@ -32,14 +32,14 @@ It is not a detector-evasion tool. AI detectors are unreliable in both direction
 **Claude Code**
 
 ```bash
-git clone https://github.com/<your-username>/FilterTheAI.git
+git clone https://github.com/ssgulati-main/FilterTheAI.git
 cp -r FilterTheAI/filter-the-ai ~/.claude/skills/
 ```
 
 **Any agent that supports the skills CLI**
 
 ```bash
-npx skills add https://github.com/<your-username>/FilterTheAI --skill filter-the-ai
+npx skills add https://github.com/ssgulati-main/FilterTheAI --skill filter-the-ai
 ```
 
 **Claude apps (web and desktop)**
