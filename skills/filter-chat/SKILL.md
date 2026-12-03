@@ -1,6 +1,6 @@
 ---
 name: filter-chat
-description: Opt-in rules for the assistant's own chat replies. Removes praise openers, reflexive agreement, restated questions, teaser endings, apology loops and blanket hedging, and calibrates stated confidence. Keeps formatting that fits the content (code, steps, comparisons) and drops it where prose fits. Install only if you want these conversation habits changed in every chat.
+description: Use in every conversation to shape the assistant's own chat replies. Removes praise openers, reflexive agreement, restated questions, teaser endings, apology loops and blanket hedging, and calibrates stated confidence. Keeps formatting that fits the content (code, steps, comparisons) and drops it where prose fits. Install only if you want these conversation habits changed in every chat.
 license: CC-BY-SA-4.0
 ---
 

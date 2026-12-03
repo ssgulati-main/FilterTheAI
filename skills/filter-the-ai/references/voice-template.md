@@ -1,6 +1,6 @@
 # Voice template
 
-Fill this in once and keep it with the skill, or paste it at the start of a request. The writer's real habits override every rule in FilterTheAI, including the defaults on em dashes, lists and bold.
+Optional. FilterTheAI already picks up your voice from Claude's memory, your saved preferences and messages you typed earlier in the chat. Fill this in if you want a fixed reference, or paste it at the start of a request. The writer's real habits override every rule in FilterTheAI, including the defaults on em dashes, lists and bold.
 
 ## Samples
 

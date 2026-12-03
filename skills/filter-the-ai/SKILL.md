@@ -1,12 +1,12 @@
 ---
 name: filter-the-ai
-description: Use when writing, rewriting, auditing or diagnosing prose meant to read as written by a person (emails, cover letters, resumes, LinkedIn posts, messages, reports). Four modes - Write from the writer's own notes, Rewrite a draft, Audit (flag tells without editing), Diagnose (likely model family, hedged). Checks rhetorical moves before words, preserves every fact and commitment, follows the writer's voice sample, and draws on an evidence-graded, model-aware catalog. Edits for human readers, not detector evasion. Does not change the assistant's chat formatting.
+description: Use for any request to write, draft, rewrite, edit, review or check text other people will read (emails, messages, cover letters, resumes, LinkedIn or social posts, bios, reports, documents). Writes straight away from available context (the conversation, the user's memory and preferences, attached files) and keeps the result free of AI writing tells, checking rhetorical moves before words and formatting. Also audits text without editing it and estimates which model wrote it. Preserves every fact and commitment, follows the writer's voice, and edits for human readers, not detector evasion.
 license: CC-BY-SA-4.0
 ---
 
 # FilterTheAI
 
-This skill works on text the user will send or publish. It does not change how the assistant formats its own chat replies; that is the separate `filter-chat` skill.
+This skill works on text the user will send or publish. It needs no special prompt: any request to write or fix text is enough. It does not change how the assistant formats its own chat replies; that is the separate `filter-chat` skill and the always-on snippet in the repository's `ALWAYS-ON.md`.
 
 Reference files, loaded when needed:
 
@@ -20,24 +20,32 @@ Reference files, loaded when needed:
 
 ## 1. Pick the mode
 
-- Write: the user wants new text.
+- Write (default for any request to produce new text).
 - Rewrite: the user gives a draft to fix.
 - Audit: the user asks to review, check, flag or explain tells. Do not edit the text.
 - Diagnose: the user asks whether AI wrote something, or which model.
 
-If the request fits more than one, ask which.
+Infer the mode from the request. Ask only if it truly could be either Rewrite or Audit.
 
-## 2. Voice comes first
+## 2. Voice
 
-If the writer has given samples of their own writing (pasted, or a filled `voice-template.md`), their habits override every rule below, including em dashes, lists, bold and sentence length. If the text will go out under their name and there is no sample, ask for two or three real messages they sent.
+Use the first of these that exists, without asking:
 
-## 3. Write mode: notes first
+1. Writing samples in the request.
+2. A filled `references/voice-template.md`.
+3. The user's memory or saved preferences, where they describe how the user writes or name rules for their writing.
+4. Messages the user typed earlier in this conversation (their own words, not text they pasted from others).
 
-1. Ask for raw material before drafting: a brain dump, bullet notes or voice-memo transcript with the facts, numbers, opinions, the reader and the ask. Do not write from a one-line prompt; generic filler is the main source of tells.
-2. Keep the writer's claims in their own order of reasoning. Do not reshape them into intro, three points and conclusion.
-3. Keep their wording where it works. Add only what connects it.
-4. If a needed fact is missing, leave a [bracketed placeholder]. Never invent it.
-5. Run the review (section 7), then the fact gate (section 8).
+The writer's habits override every rule below, including em dashes, lists, bold and sentence length. With no voice source at all, write in plain, direct, neutral English.
+
+## 3. Write mode
+
+1. Write straight away from what is available: the request, the conversation, the user's memory and preferences, and any attached files. Do not ask questions first.
+2. Ask one short question only when the text cannot exist without the answer (for example, nothing says who the email is to).
+3. Use facts from memory only when they belong in this piece; do not volunteer unrelated personal details.
+4. If the user gave notes, keep their claims in their order of reasoning and keep their wording where it works. Do not reshape them into intro, three points and conclusion.
+5. Where a needed fact is missing, put a [bracketed placeholder]. Never invent it. After the draft, add one line listing the placeholders to fill.
+6. Run the review (section 7), then the fact gate (section 8).
 
 ## 4. Rewrite mode
 
@@ -80,7 +88,7 @@ Work top-down; higher levels do more damage, and fixing them often removes lower
 
 ## 8. Fact and commitment gate (Write and Rewrite)
 
-Before returning text, check it against the list from step 4.1 or the notes from step 3.1:
+Before returning text, check it against the list from step 4.1, or against the request, notes and memory facts used in Write mode:
 
 - Every number, date, name, price, deadline, condition and caveat is present and unchanged.
 - No commitment got softer ("will" did not become "aim to") or stronger.

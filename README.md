@@ -1,6 +1,8 @@
 # FilterTheAI
 
-Two agent skills. `filter-the-ai` writes, rewrites, audits and diagnoses text so it reads like a specific person wrote it. `filter-chat` (optional) stops your assistant's own replies from sounding like a chatbot.
+Install it, paste one snippet into your preferences, and keep using Claude as usual. Every email, post or document it writes comes out sounding like you, and its replies stop sounding like a chatbot. No special prompts.
+
+The repo has two agent skills and a snippet. `filter-the-ai` writes, rewrites, audits and diagnoses text so it reads like a specific person wrote it. `filter-chat` (optional) shapes the assistant's own replies. `ALWAYS-ON.md` makes both apply to every conversation.
 
 Most humanizer skills hand the model one list of patterns to delete. FilterTheAI also explains why text reads as machine-made, which model family produced it, and what the reader on the other end (a recruiter, a coworker, a LinkedIn feed) will conclude.
 
@@ -9,7 +11,8 @@ Most humanizer skills hand the model one list of patterns to delete. FilterTheAI
 - It checks moves before words. In one hand-labeled eval, a list of famous Claude phrases caught 9 of 153 real tells; the rest were rhetorical moves with varied wording, such as contrast reframes, salience flags, signposts and verdict intensifiers.
 - It knows the models. Fingerprints cover ChatGPT (GPT-4 through GPT-6 Astra), Claude (3.5 through Opus 5.5), Gemini and others, including which old tells have faded. Em dashes, for example, now show up less in frontier-model output than in human writing.
 - It knows the reader. Job applications, workplace email, LinkedIn, texts and research write-ups each get their own rules, based on studies of how people judge AI-written text in those settings.
-- It works from your notes, not just your drafts. Write mode asks for raw notes and keeps your claims in your own order of reasoning; your writing samples override every style rule.
+- It writes straight away from what Claude already knows. It uses the conversation, your memory and saved preferences, and attached files, and marks any fact it doesn't have as a [placeholder] instead of inventing one.
+- It picks up your voice on its own, from your memory, preferences and earlier messages. Your habits override every style rule, including em dashes.
 - It never changes your facts. A final gate checks that every number, date, caveat and commitment survived the edit, unsoftened.
 - It audits without touching. Audit mode quotes each flagged span with its evidence grade; Diagnose mode names the likely model family with hedged confidence and alternative explanations.
 - The assistant's own habits are a separate, opt-in skill. `filter-chat` handles sycophantic openers, reflexive agreement, teaser endings and overconfident wording, so installing the writing skill doesn't change formatting in your coding or research chats.
@@ -30,6 +33,7 @@ It is not a detector-evasion tool. AI detectors are unreliable in both direction
 - `skills/filter-the-ai/references/examples.md`: before and after rewrites
 - `skills/filter-the-ai/references/voice-template.md`: where you paste samples of your own writing
 - `skills/filter-chat/SKILL.md`: conversation rules for the assistant (opt-in)
+- `ALWAYS-ON.md`: the snippet that applies FilterTheAI to every conversation
 - `evals/`: blind evaluation protocol, test briefs and scoring sheet
 
 ## Install
@@ -53,22 +57,26 @@ cp -r FilterTheAI/skills/filter-chat ~/.claude/skills/   # optional
 
 Download `filter-the-ai.zip` (and optionally `filter-chat.zip`) from the latest release and upload each as a custom skill in Claude's settings.
 
+**Then make it always on**
+
+A skill only loads when Claude decides a request matches it. Paste the block from [`ALWAYS-ON.md`](ALWAYS-ON.md) once into your personal preferences (Claude apps), `CLAUDE.md` (Claude Code) or `AGENTS.md` (Codex and others). After that, every reply follows the rules and every writing task uses the skill.
+
 ## Use
 
-The writing skill loads on its own for writing tasks. You can also name the mode:
+Ask for writing the way you normally would ("reply to this recruiter", "turn these notes into a LinkedIn post", "tighten my cover letter"). Nothing else is needed.
+
+To ask for a specific mode:
 
 ```
-/filter-the-ai write: [paste your rough notes, who it's for, what you want]
-/filter-the-ai rewrite: [paste draft]
 /filter-the-ai audit: [paste text]       flags tells with quotes and evidence grades, no edits
 /filter-the-ai diagnose: [paste text]    likely model family, with hedged confidence
 ```
 
-For best results, fill in `references/voice-template.md` with a few messages you actually sent.
+What it can't do: invent specifics it doesn't have. Ask for "a cover letter" with no details and nothing in memory, and you get a clean letter with the gaps marked, not a personal one. The more Claude knows about you, the better the output.
 
 ## Status and roadmap
 
-v1.1.0 (December 2026). Results are not in yet. The blind evaluation is defined in `evals/PROTOCOL.md`: 12 briefs, three conditions (plain model, `blader/humanizer`, FilterTheAI), scored on reader preference, meaning drift and structural tells per 1,000 words. All outputs and scores will be published in `evals/`.
+v1.2.0 (December 2026). Results are not in yet. The blind evaluation is defined in `evals/PROTOCOL.md`: 12 briefs, three conditions (plain model, `blader/humanizer`, FilterTheAI), scored on reader preference, meaning drift and structural tells per 1,000 words. All outputs and scores will be published in `evals/`.
 
 Planned:
 

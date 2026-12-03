@@ -9,7 +9,7 @@ Goal: test whether FilterTheAI produces text people would rather send, without c
 - Conditions (36 outputs total):
   - A: the model with only the brief and "Write this."
   - B: the same, with `blader/humanizer` installed and invoked.
-  - C: the same, with `filter-the-ai` installed and invoked in Write mode.
+  - C: the same, with `filter-the-ai` installed and the `ALWAYS-ON.md` snippet in place, no extra prompting.
 - Save every output unedited in `outputs/<brief-id>-<A|B|C>.md`.
 
 ## Scoring
